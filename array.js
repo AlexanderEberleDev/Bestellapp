@@ -1,7 +1,22 @@
 const CATEGORIES = [
-    {id: "burger", name: "Burger & Sandwiches"},
-    {id: "pizza", name: "Pizza (30 cm)"},
-    {id: "salate", name: "Salate"},
+    {
+        id: "burger",
+        name: "Burger & Sandwiches",
+        icon: "burger-sandwiches-icon.png",
+        image: "burger-banner.jpg",
+    },
+    {
+        id: "pizza",
+        name: "Pizza (30 cm)",
+        icon: "pizza-icon.png",
+        image: "pizza-banner.jpg",
+    },
+    {
+        id: "salate",
+        name: "Salate",
+        icon: "salad-icon.png",
+        image: "salat-banner.jpg",
+    },
 ];
 
 const DISHES = [
