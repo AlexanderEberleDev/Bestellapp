@@ -32,6 +32,7 @@ function getDishesHtml(categoryId) {
 }
 
 renderMenu();
+renderBasket();
 
 MENU_LIST.addEventListener("click", handleMenuClick);
 DESKTOP_BASKET.addEventListener("click", handleBasketClick);
@@ -59,18 +60,24 @@ function addDish(dishIndex) {
 
 function renderBasket() {
     if (BASKET.length === 0) {
-        DESKTOP_BASKET.innerHTML = "<p>Dein Warenkorb ist leer.</p>";
+        DESKTOP_BASKET.innerHTML = getEmptyBasketTemplate();
         return;
     }
 
-    let basketHtml = "";
+    DESKTOP_BASKET.innerHTML = getFilledBasketHtml();
+}
+
+function getFilledBasketHtml() {
+    let itemsHtml = "";
+
     for (const ITEM of BASKET) {
-        basketHtml += getBasketItemTemplate(ITEM);
+        itemsHtml += getBasketItemTemplate(ITEM);
     }
 
-    DESKTOP_BASKET.innerHTML =
-        getBasketItemsTemplate(basketHtml) +
-        getBasketTotalsTemplate(getSubtotal(), DELIVERY_FEE);
+    return (
+        getBasketItemsTemplate(itemsHtml) +
+        getBasketTotalsTemplate(getSubtotal(), DELIVERY_FEE)
+    );
 }
 
 function handleBasketClick(event) {

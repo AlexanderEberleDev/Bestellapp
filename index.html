@@ -61,6 +61,7 @@
                         The best of Burgers, Pizza, and Greens, all in one great
                         place.
                     </p>
+                    <p class="deliveryInfo">Lieferung: 4,99 €</p>
                 </section>
 
                 <nav class="categoryNav" aria-label="Kategorien">
@@ -71,21 +72,23 @@
                 <div id="menuList" class="menuList"></div>
             </div>
 
-            <aside class="basketColumn" aria-labelledby="basketTitle">
+            <section class="basketColumn" aria-labelledby="basketTitle">
                 <div class="basketPanel">
                     <h2 id="basketTitle">Warenkorb</h2>
-
-                    <div id="desktopBasket">
-                        <p>Dein Warenkorb ist leer.</p>
-                    </div>
+                    <div id="desktopBasket"></div>
                 </div>
-            </aside>
+            </section>
         </main>
 
-        <button type="button" id="openBasketButton">
-            <img src="assets/icons/shopping-cart-default.png" alt="" />
-            <span id="mobileBasketLabel">Warenkorb · 0,00 €</span>
-        </button>
+        <footer class="pageFooter">
+            <p>
+                <img src="assets/icons/copyright.png" alt="©" />
+                <span>BurgerHouse</span>
+            </p>
+
+            <span>Imprint</span>
+            <span>Cookie Preferences</span>
+        </footer>
 
         <dialog
             id="orderDialog"

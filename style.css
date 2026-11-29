@@ -1,5 +1,8 @@
 body {
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .pageHeader {
@@ -182,7 +185,7 @@ body {
 .categoryImage {
     display: block;
     width: 100%;
-    height: 100px;
+    height: 200px;
     object-fit: cover;
     margin-bottom: 12px;
 }
@@ -194,11 +197,21 @@ body {
 
 .pageLayout {
     display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 1920px;
+}
+
+.pageHeader,
+.pageFooter {
+    box-sizing: border-box;
+    width: 100%;
 }
 
 .restaurant {
     flex: 1;
     min-width: 0;
+    max-width: 1440px;
 }
 
 .basketColumn {
@@ -221,7 +234,7 @@ body {
 }
 
 .basketItems {
-    max-height: 260px;
+    max-height: 240px;
     overflow: auto;
 }
 
@@ -361,6 +374,37 @@ body {
     background: rgb(255, 255, 255);
 }
 
-body > #openBasketButton {
-    display: none;
+.pageFooter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 24px 16px;
+    background: rgb(193, 77, 8);
+    color: rgb(255, 255, 255);
+    font-family: Arial, sans-serif;
+}
+
+.pageFooter p {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+
+.pageFooter img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.pageFooter a {
+    color: rgb(255, 255, 255);
+}
+
+.deliveryInfo {
+    width: 100%;
+    color: rgb(0, 0, 0);
+    font-size: 14px;
 }

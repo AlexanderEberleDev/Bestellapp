@@ -12,7 +12,7 @@ function getDishTemplate(dish, dishIndex) {
                 data-index="${dishIndex}"
                 aria-label="${dish.name} zum Warenkorb hinzufügen"
             >+</button>
-        </article>
+        </article> 
     `;
 }
 
@@ -38,27 +38,37 @@ function getBasketItemTemplate(item) {
 }
 
 function getBasketItemDetailsTemplate(item, price) {
-    const ICON = '<img src="assets/icons/trashbin-active.png" alt="" />';
-    const TRASH_BUTTON = getBasketButtonTemplate(
-        "remove",
-        item.dishIndex,
-        ICON,
-        "Gericht entfernen",
-    );
-    const MINUS_BUTTON = getBasketButtonTemplate(
-        "minus",
-        item.dishIndex,
-        "-",
-        "Menge verringern",
-    );
+    const INDEX = item.dishIndex;
+    const QUANTITY = item.quantity;
+    const BUTTONS = getBasketSideButtons(INDEX, QUANTITY);
 
     return `<div class="basketItemDetails">
-        ${item.quantity === 1 ? TRASH_BUTTON : MINUS_BUTTON}
-        <span>${item.quantity}x</span>
-        ${getBasketButtonTemplate("plus", item.dishIndex, "+", "Menge erhöhen")}
-        <strong>${formatPrice(price * item.quantity)}</strong>
-        ${item.quantity > 1 ? TRASH_BUTTON : ""}
+        ${BUTTONS.left}
+        <span>${QUANTITY}x</span>
+        ${getBasketButtonTemplate("plus", INDEX, "+", "Menge erhöhen")}
+        <strong>${formatPrice(price * QUANTITY)}</strong>
+        ${BUTTONS.right}
     </div>`;
+}
+
+function getBasketSideButtons(dishIndex, quantity) {
+    const TRASH = getTrashButtonTemplate(dishIndex);
+
+    if (quantity === 1) {
+        return {left: TRASH, right: ""};
+    }
+
+    return {left: getMinusButtonTemplate(dishIndex), right: TRASH};
+}
+
+function getTrashButtonTemplate(dishIndex) {
+    const ICON = '<img src="assets/icons/trashbin-active.png" alt="" />';
+    const LABEL = "Gericht entfernen";
+    return getBasketButtonTemplate("remove", dishIndex, ICON, LABEL);
+}
+
+function getMinusButtonTemplate(dishIndex) {
+    return getBasketButtonTemplate("minus", dishIndex, "-", "Menge verringern");
 }
 
 function getBasketButtonTemplate(action, dishIndex, content, label) {
@@ -88,4 +98,8 @@ function getBasketTotalsTemplate(subtotal, deliveryFee) {
 
 function getBasketItemsTemplate(itemsHtml) {
     return `<div class="basketItems">${itemsHtml}</div>`;
+}
+
+function getEmptyBasketTemplate() {
+    return "<p>Dein Warenkorb ist leer.</p>";
 }
