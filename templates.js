@@ -30,29 +30,40 @@ function getCategoryTemplate(category, dishesHtml) {
 
 function getBasketItemTemplate(item) {
     const DISH = DISHES[item.dishIndex];
-    const MINUS_BUTTON =
-        item.quantity > 1
-            ? getBasketButtonTemplate(
-                "minus",
-                item.dishIndex,
-                "-",
-                "Menge verringern",
-            )
-            : "";
+
     return `<article class="basketItem">
         <h3>${DISH.name}</h3>
-        <div class="basketItemDetails">
-            ${MINUS_BUTTON}
-            <span>${item.quantity}x</span>
-            ${getBasketButtonTemplate("plus", item.dishIndex, "+", "Menge erhöhen")}
-            <strong>${formatPrice(DISH.price * item.quantity)}</strong>
-        </div>
+        ${getBasketItemDetailsTemplate(item, DISH.price)}
     </article>`;
+}
+
+function getBasketItemDetailsTemplate(item, price) {
+    const ICON = '<img src="assets/icons/trashbin-active.png" alt="" />';
+    const TRASH_BUTTON = getBasketButtonTemplate(
+        "remove",
+        item.dishIndex,
+        ICON,
+        "Gericht entfernen",
+    );
+    const MINUS_BUTTON = getBasketButtonTemplate(
+        "minus",
+        item.dishIndex,
+        "-",
+        "Menge verringern",
+    );
+
+    return `<div class="basketItemDetails">
+        ${item.quantity === 1 ? TRASH_BUTTON : MINUS_BUTTON}
+        <span>${item.quantity}x</span>
+        ${getBasketButtonTemplate("plus", item.dishIndex, "+", "Menge erhöhen")}
+        <strong>${formatPrice(price * item.quantity)}</strong>
+        ${item.quantity > 1 ? TRASH_BUTTON : ""}
+    </div>`;
 }
 
 function getBasketButtonTemplate(action, dishIndex, content, label) {
     return `<button type="button" class="basketButton" data-action="${action}"
-        data-index="${dishIndex}" aria-label="${label} – ${DISHES[dishIndex].name}">
+        data-index="${dishIndex}" aria-label="${label} - ${DISHES[dishIndex].name}">
         ${content}
     </button>`;
 }
@@ -60,4 +71,14 @@ function getBasketButtonTemplate(action, dishIndex, content, label) {
 function formatPrice(price) {
     const PRICE_WITH_DOT = price.toFixed(2);
     return PRICE_WITH_DOT.replace(".", ",") + " €";
+}
+
+function getBasketTotalsTemplate(subtotal, deliveryFee) {
+    const TOTAL = subtotal + deliveryFee;
+
+    return `<dl class="basketTotals">
+        <div><dt>Zwischensumme</dt><dd>${formatPrice(subtotal)}</dd></div>
+        <div><dt>Lieferkosten</dt><dd>${formatPrice(deliveryFee)}</dd></div>
+        <div class="basketTotal"><dt>Gesamt</dt><dd>${formatPrice(TOTAL)}</dd></div>
+    </dl>`;
 }

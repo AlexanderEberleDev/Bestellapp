@@ -232,3 +232,29 @@ body {
     font-size: 20px;
     cursor: pointer;
 }
+
+.basketButton img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.basketTotals {
+    margin: 12px 0 0;
+}
+
+.basketTotals div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.basketTotals dd {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.basketTotal {
+    font-weight: bold;
+}
