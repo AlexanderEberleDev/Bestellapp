@@ -59,28 +59,49 @@ body {
 }
 
 .restaurantInfo {
-    padding: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 100px 20px 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
 }
 
 .restaurantInfo h1,
 .restaurantInfo p {
-    margin: 5px;
+    margin: 0;
+}
+
+.restaurantInfo h1 {
+    font-size: 48px;
 }
 
 .restaurantInfo h1 span {
-    color: rgb(154, 69, 0);
+    color: rgb(231, 108, 6);
 }
 
 .rating {
     display: flex;
     align-items: center;
-    gap: 5px;
-    color: rgb(154, 69, 0);
+    gap: 4px;
+    padding: 3px 5px;
+    border-radius: 4px;
+    background: rgb(249, 207, 176);
+    color: rgb(51, 51, 51);
+    font-size: 15px;
 }
 
 .rating img {
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
+}
+
+.restaurantDescription {
+    width: 100%;
+    font-size: 24px;
+    font-weight: bold;
 }
 
 .categoryNav {
@@ -95,6 +116,7 @@ body {
 .categoryNav a {
     color: rgb(75, 73, 69);
     text-decoration: none;
+    font-size: 20px;
 }
 
 .categoryNav a:hover {
@@ -103,13 +125,13 @@ body {
 }
 
 .menuList {
-    padding-top: 28px;
+    padding: 28px 16px 16px;
 }
 
 .dishCard {
     position: relative;
-    padding: 12px 56px 12px 15px;
-    margin-bottom: 14px;
+    padding: 15px 50px 12px 15px;
+    margin-bottom: 15px;
     border: 1px solid rgb(229, 227, 220);
 }
 
@@ -187,20 +209,30 @@ body {
     border-left: 1px solid rgb(229, 227, 220);
 }
 
-.basketTitle {
+#basketTitle {
     margin: 0;
     padding: 16px;
     text-align: center;
     border-bottom: 1px solid rgb(229, 227, 220);
 }
 
-.basketContent {
+#desktopBasket {
     padding: 16px;
 }
 
+.basketItems {
+    max-height: 260px;
+    overflow: auto;
+}
+
 .basketItem {
-    padding: 10px 0;
-    border-bottom: 1px solid rgb(229, 227, 220);
+    box-sizing: border-box;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4px 0;
+    border-bottom: 1px solid rgb(229, 227, 223);
 }
 
 .basketItem h3 {
@@ -243,18 +275,92 @@ body {
     margin: 12px 0 0;
 }
 
-.basketTotals div {
+.basketTotals p {
     display: flex;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 6px;
+    margin: 0 0 6px;
 }
 
-.basketTotals dd {
-    margin: 0;
+.basketAmount {
     white-space: nowrap;
 }
 
 .basketTotal {
     font-weight: bold;
+}
+
+.orderButton {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: rgb(249, 128, 8);
+    color: rgb(40, 21, 0);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.orderDialog {
+    position: fixed;
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 360px;
+    padding: 28px 20px;
+    border: 0;
+    border-radius: 14px;
+    background: rgb(51, 51, 51);
+    color: rgb(255, 241, 224);
+    text-align: center;
+}
+
+.orderDialog[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.orderDialog h2,
+.orderDialog p {
+    margin: 0;
+}
+
+.orderIcon {
+    width: 64px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.orderDialog form {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+}
+
+.orderDialog form button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: rgb(51, 51, 51);
+    color: rgb(255, 241, 224);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.orderDialog::backdrop {
+    background: rgb(24 24 24 / 40%);
+}
+
+.basketPanel {
+    position: sticky;
+    top: 0;
+    background: rgb(255, 255, 255);
+}
+
+body > #openBasketButton {
+    display: none;
 }

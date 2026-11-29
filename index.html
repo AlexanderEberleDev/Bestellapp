@@ -10,6 +10,7 @@
         <script defer src="templates.js"></script>
         <script defer src="script.js"></script>
     </head>
+
     <body id="start">
         <header class="pageHeader">
             <div class="headerContent pageWidth">
@@ -18,7 +19,7 @@
                         src="assets/icons/app-icon.png"
                         alt="Bestell App"
                         width="120"
-                        height="47"
+                        height="50"
                     />
                 </a>
                 <span class="menuIcon" aria-hidden="true">
@@ -43,6 +44,7 @@
                         alt=""
                     />
                 </div>
+
                 <section
                     class="restaurantInfo"
                     aria-labelledby="restaurant-name"
@@ -50,12 +52,17 @@
                     <h1 id="restaurant-name"><span>Burger</span>House</h1>
 
                     <p class="rating">
-                        <img src="assets/icons/star-icon.png" alt="" />
-                        Bewertung (4,1 von 5 Sternen)
+                        <img src="assets/icons/star-icon.png" alt="Bewertung" />
+                        <strong>4,1</strong>
+                        <small>(317)</small>
                     </p>
 
-                    <p>Burger, Pizza und frische Salate. Lieferung 4,99 €.</p>
+                    <p class="restaurantDescription" lang="en">
+                        The best of Burgers, Pizza, and Greens, all in one great
+                        place.
+                    </p>
                 </section>
+
                 <nav class="categoryNav" aria-label="Kategorien">
                     <a href="#burger">Burger & Sandwiches</a>
                     <a href="#pizza">Pizza</a>
@@ -63,12 +70,41 @@
                 </nav>
                 <div id="menuList" class="menuList"></div>
             </div>
+
             <aside class="basketColumn" aria-labelledby="basketTitle">
-                <h2 id="basketTitle" class="basketTitle">Warenkorb</h2>
-                <div id="desktopBasket" class="basketContent">
-                    <p>Dein Warenkorb ist leer.</p>
+                <div class="basketPanel">
+                    <h2 id="basketTitle">Warenkorb</h2>
+
+                    <div id="desktopBasket">
+                        <p>Dein Warenkorb ist leer.</p>
+                    </div>
                 </div>
             </aside>
         </main>
+
+        <button type="button" id="openBasketButton">
+            <img src="assets/icons/shopping-cart-default.png" alt="" />
+            <span id="mobileBasketLabel">Warenkorb · 0,00 €</span>
+        </button>
+
+        <dialog
+            id="orderDialog"
+            class="orderDialog"
+            aria-labelledby="orderTitle"
+        >
+            <form method="dialog">
+                <button type="submit" aria-label="Bestätigung schließen">
+                    x
+                </button>
+            </form>
+
+            <img
+                class="orderIcon"
+                src="assets/icons/order-confirmed-icon.png"
+                alt=""
+            />
+            <h2 id="orderTitle">Bestellung bestätigt!</h2>
+            <p>Deine Testbestellung ist eingegangen.</p>
+        </dialog>
     </body>
 </html>

@@ -76,9 +76,16 @@ function formatPrice(price) {
 function getBasketTotalsTemplate(subtotal, deliveryFee) {
     const TOTAL = subtotal + deliveryFee;
 
-    return `<dl class="basketTotals">
-        <div><dt>Zwischensumme</dt><dd>${formatPrice(subtotal)}</dd></div>
-        <div><dt>Lieferkosten</dt><dd>${formatPrice(deliveryFee)}</dd></div>
-        <div class="basketTotal"><dt>Gesamt</dt><dd>${formatPrice(TOTAL)}</dd></div>
-    </dl>`;
+    return `<section class="basketTotals" aria-label="Preisübersicht">
+                <p><span>Zwischensumme</span><span class="basketAmount">${formatPrice(subtotal)}</span></p>
+                <p><span>Lieferkosten</span><span class="basketAmount">${formatPrice(deliveryFee)}</span></p>
+                <p class="basketTotal"><span>Gesamt</span><span class="basketAmount">${formatPrice(TOTAL)}</span></p>
+            </section>
+            <button type="button" class="orderButton" data-action="order">
+                Jetzt bestellen (${formatPrice(TOTAL)})
+            </button>`;
+}
+
+function getBasketItemsTemplate(itemsHtml) {
+    return `<div class="basketItems">${itemsHtml}</div>`;
 }

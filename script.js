@@ -2,6 +2,9 @@ const MENU_LIST = document.getElementById("menuList");
 const DESKTOP_BASKET = document.getElementById("desktopBasket");
 const BASKET = [];
 const DELIVERY_FEE = 4.99;
+const ORDER_DIALOG = document.getElementById("orderDialog");
+
+let orderTimer;
 
 function renderMenu() {
     let menuHtml = "";
@@ -32,6 +35,7 @@ renderMenu();
 
 MENU_LIST.addEventListener("click", handleMenuClick);
 DESKTOP_BASKET.addEventListener("click", handleBasketClick);
+ORDER_DIALOG.addEventListener("close", clearOrderTimer);
 
 function handleMenuClick(event) {
     const BUTTON = event.target.closest(".addButton");
@@ -64,21 +68,22 @@ function renderBasket() {
         basketHtml += getBasketItemTemplate(ITEM);
     }
 
-    basketHtml += getBasketTotalsTemplate(getSubtotal(), DELIVERY_FEE);
-    DESKTOP_BASKET.innerHTML = basketHtml;
+    DESKTOP_BASKET.innerHTML =
+        getBasketItemsTemplate(basketHtml) +
+        getBasketTotalsTemplate(getSubtotal(), DELIVERY_FEE);
 }
 
 function handleBasketClick(event) {
-    const BUTTON = event.target.closest(".basketButton");
+    const BUTTON = event.target.closest("button[data-action]");
     if (!BUTTON) return;
 
-    const DISH_INDEX = Number(BUTTON.dataset.index);
-    const ACTION = BUTTON.dataset.action;
+    const ACTION = BUTTON.getAttribute("data-action");
+    if (ACTION === "order") return placeOrder();
 
+    const DISH_INDEX = Number(BUTTON.getAttribute("data-index"));
     if (ACTION === "plus") addDish(DISH_INDEX);
     if (ACTION === "minus") decreaseDish(DISH_INDEX);
     if (ACTION === "remove") removeDish(DISH_INDEX);
-
     renderBasket();
 }
 
@@ -109,4 +114,20 @@ function getSubtotal() {
     }
 
     return subtotal;
+}
+
+function placeOrder() {
+    BASKET.length = 0;
+    renderBasket();
+    ORDER_DIALOG.showModal();
+
+    orderTimer = setTimeout(closeOrderDialog, 5000);
+}
+
+function closeOrderDialog() {
+    ORDER_DIALOG.close();
+}
+
+function clearOrderTimer() {
+    clearTimeout(orderTimer);
 }

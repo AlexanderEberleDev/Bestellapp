@@ -44,4 +44,55 @@ const DISHES = [
         price: 7.9,
         category: "salate",
     },
+    {
+        name: "All Meat Burger",
+        description:
+            "mit Rindfleisch, Bacon, Gewürzgurken, Rauchkäse und BBQ-Sauce",
+        price: 15.9,
+        category: "burger",
+    },
+    {
+        name: "Beef Red Burger",
+        description: "mit Rindfleisch, Käse, Tomaten, Salat und Zwiebeln",
+        price: 14.9,
+        category: "burger",
+    },
+    {
+        name: "Big Chicken Burger",
+        description: "mit Hähnchen, Käse, Tomaten, Salat, Zwiebeln und Paprika",
+        price: 15.9,
+        category: "burger",
+    },
+    {
+        name: "Pizza Funghi",
+        description: "mit roten Zwiebeln, Oliven, Champignons und Mozzarella",
+        price: 12.9,
+        category: "pizza",
+    },
+    {
+        name: "Quattro Formaggi mit Hähnchen",
+        description: "mit Mozzarella, Gorgonzola, Fontina und Parmesan",
+        price: 15.9,
+        category: "pizza",
+    },
+    {
+        name: "Warmer Rucolasalat mit Rind",
+        description: "mit Feta, Tomaten und Balsamico-Dressing",
+        price: 16.9,
+        category: "salate",
+    },
+    {
+        name: "Grüner Salat mit Meeresfrüchten",
+        description:
+            "mit Garnelen, Tintenfisch, Kirschtomaten und Zitronen-Dressing",
+        price: 16.9,
+        category: "salate",
+    },
+    {
+        name: "Veganer Salat mit Tofu",
+        description:
+            "mit Gurken, Babyspinat, Edamame, Radieschen und Erdnüssen",
+        price: 14.9,
+        category: "salate",
+    },
 ];
